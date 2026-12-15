@@ -249,3 +249,10 @@ html.espacamento p{margin-bottom:2em;}
   .sanfona{border:0;} .sanfona summary{padding:0;}
   a[href^="http"]::after{content:" (" attr(href) ")"; font-size:.85em; color:#333;}
 }
+
+/* ---------- Trajetória: serviço público e experiências anteriores ---------- */
+.subtitulo-topo{margin-top:0;}
+.cartoes-2{grid-template-columns:repeat(2,1fr);}
+.cartao h4{font-family:var(--serif); font-size:1.15rem; line-height:1.25; margin:0 0 10px;}
+.cartao-atual{border-left:6px solid var(--acento);}
+@media (max-width: 720px){ .cartoes-2{grid-template-columns:1fr;} }
