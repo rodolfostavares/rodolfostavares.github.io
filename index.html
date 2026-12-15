@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodolfo Souza Tavares — Ciência Política, Direitos LGBTI+ e Políticas Públicas</title>
+<meta name="description" content="Site acadêmico de Rodolfo Souza Tavares, doutorando em Ciência Política (IESP/UERJ). Pesquisa sobre Poder Judiciário, Supremo Tribunal Federal, direitos LGBTI+, direitos humanos e políticas públicas.">
+<meta name="author" content="Rodolfo Souza Tavares">
+<meta property="og:title" content="Rodolfo Souza Tavares — Ciência Política">
+<meta property="og:description" content="Doutorando em Ciência Política (IESP/UERJ). Pesquisa sobre STF, direitos LGBTI+ e políticas públicas.">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213d'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fff' text-anchor='middle'%3ERT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+  /* Aplica as preferências salvas antes de desenhar a página (evita "piscar") */
+  (function(){try{
+    var d=document.documentElement, s=localStorage;
+    if(s.getItem('rt-contraste')==='1')d.classList.add('alto-contraste');
+    if(s.getItem('rt-espacamento')==='1')d.classList.add('espacamento');
+    if(s.getItem('rt-links')==='1')d.classList.add('destacar-links');
+    var f=parseFloat(s.getItem('rt-fonte'));
+    if(f>100&&f<=200)d.style.fontSize=f+'%';
+  }catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rodolfo Souza Tavares",
+  "jobTitle": "Doutorando em Ciência Política",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Universidade do Estado do Rio de Janeiro (UERJ) — IESP"},
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "Universidade Federal Fluminense (UFF)"},
+    {"@type": "CollegeOrUniversity", "name": "Universidade do Estado do Rio de Janeiro (UERJ)"}
+  ],
+  "knowsAbout": ["Ciência Política", "Poder Judiciário", "Supremo Tribunal Federal", "Direitos LGBTI+", "Direitos Humanos", "Políticas Públicas"],
+  "knowsLanguage": ["pt-BR", "en", "es", "fr"],
+  "sameAs": ["https://lattes.cnpq.br/3748758252979646"]
+}
+</script>
+</head>
+<body>
+
+<!-- ================= Barra de acessibilidade ================= -->
+<div class="barra-acess">
+  <div class="wrap barra-linha">
+    <nav aria-label="Atalhos de navegação">
+      <ul>
+        <li><a href="#conteudo" accesskey="1"><span class="rotulo-longo">Ir para o </span>conteúdo <span class="tecla" aria-hidden="true">1</span></a></li>
+        <li><a href="#menu" id="ir-menu" accesskey="2"><span class="rotulo-longo">Ir para o </span>menu <span class="tecla" aria-hidden="true">2</span></a></li>
+        <li><a href="#rodape" accesskey="4"><span class="rotulo-longo">Ir para o </span>rodapé <span class="tecla" aria-hidden="true">4</span></a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn-painel" id="btn-painel" aria-expanded="false" aria-controls="painel-acess">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      Recursos de acessibilidade
+    </button>
+  </div>
+
+  <div class="painel-acess" id="painel-acess" hidden>
+    <div class="wrap">
+      <h2 class="painel-titulo">Recursos de acessibilidade</h2>
+      <div class="painel-grade">
+
+        <div class="painel-grupo" role="group" aria-labelledby="g-visao">
+          <h3 id="g-visao">Para baixa visão e cegueira</h3>
+          <div class="botoes">
+            <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+            <button type="button" id="btn-fonte-mais" aria-label="Aumentar o tamanho do texto">A+</button>
+            <button type="button" id="btn-fonte-menos" aria-label="Diminuir o tamanho do texto">A&minus;</button>
+            <button type="button" id="btn-fonte-padrao" aria-label="Voltar ao tamanho padrão do texto">A</button>
+            <button type="button" id="btn-links" aria-pressed="false">Destacar links</button>
+            <button type="button" id="btn-espacamento" aria-pressed="false">Mais espaço entre linhas</button>
+          </div>
+        </div>
+
+        <div class="painel-grupo" role="group" aria-labelledby="g-voz">
+          <h3 id="g-voz">Ouvir o conteúdo</h3>
+          <p class="painel-ajuda">Lê o texto do site em voz alta, em português, com a voz do seu navegador. Cada seção também tem um botão “Ouvir esta seção”.</p>
+          <div class="botoes">
+            <button type="button" id="btn-ouvir-tudo">Ouvir a página toda</button>
+            <button type="button" id="btn-pausar" disabled>Pausar</button>
+            <button type="button" id="btn-parar" disabled>Parar</button>
+          </div>
+          <label class="velocidade" for="velocidade">Velocidade da voz
+            <select id="velocidade">
+              <option value="0.8">Mais lenta</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.2">Mais rápida</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="painel-grupo" role="group" aria-labelledby="g-audicao">
+          <h3 id="g-audicao">Para pessoas surdas e com deficiência auditiva</h3>
+          <p class="painel-ajuda">Use o <strong>VLibras</strong> (ícone de mãos, no lado direito da tela) para traduzir qualquer texto para a Língua Brasileira de Sinais. Este site não tem conteúdo que dependa apenas de áudio.</p>
+          <div class="botoes">
+            <button type="button" id="btn-libras">Abrir o tradutor de Libras</button>
+          </div>
+        </div>
+
+      </div>
+      <p class="painel-rodape"><button type="button" id="btn-restaurar">Restaurar configurações</button> <a href="#acessibilidade">Saiba mais sobre a acessibilidade deste site</a></p>
+    </div>
+  </div>
+  <p id="aviso" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+
+<!-- VLibras: tradutor de português para Libras (Governo Federal) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+
+<!-- ================= Cabeçalho ================= -->
+<header class="topo">
+  <div class="wrap topo-linha">
+    <a class="marca" href="#conteudo">
+      <span class="monograma" aria-hidden="true">RT</span>
+      <span class="marca-nome">Rodolfo Souza Tavares</span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span aria-hidden="true"></span></button>
+    <nav class="menu" id="menu" aria-label="Navegação principal" tabindex="-1">
+      <a href="#sobre">Sobre</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#formacao">Formação</a>
+      <a href="#producao">Produção</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- ================= Apresentação ================= -->
+  <section class="hero" aria-labelledby="titulo-principal">
+    <div class="wrap hero-grade">
+      <div>
+        <p class="sobretitulo">Ciência Política · IESP/UERJ</p>
+        <h1 id="titulo-principal">Rodolfo Souza Tavares</h1>
+        <p class="hero-texto">Doutorando em Ciência Política, pesquisador de instituições políticas, Poder Judiciário e direitos LGBTI+. Historiador de formação, com especializações em Educação Inclusiva e em Tecnologias Educacionais.</p>
+        <ul class="etiquetas" aria-label="Áreas de interesse">
+          <li>Instituições Políticas</li>
+          <li>Poder Judiciário</li>
+          <li>Direitos Humanos</li>
+          <li>Direitos LGBTI+</li>
+          <li>Políticas Públicas</li>
+        </ul>
+        <div class="hero-acoes">
+          <a class="btn" href="#producao">Ver produção acadêmica</a>
+          <a class="btn btn-contorno" href="https://lattes.cnpq.br/3748758252979646" target="_blank" rel="noopener">Currículo Lattes<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+      <aside class="cartao-destaque" aria-label="Em destaque">
+        <p class="cartao-rotulo">Prêmio 2026</p>
+        <p class="cartao-texto">Melhor trabalho do <strong>Eixo 5 — Gestão e liderança em movimento</strong> no Congresso Brasileiro de Biblioteconomia e Documentação.</p>
+        <p class="cartao-rotulo">Pesquisa em curso</p>
+        <p class="cartao-texto">Doutorado em Ciência Política na UERJ, sob orientação de Fernando Meireles.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= Sobre ================= -->
+  <section id="sobre" aria-labelledby="t-sobre">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-sobre">Sobre</h2>
+        <button type="button" class="btn-ouvir" data-ler="sobre" aria-label="Ouvir a seção Sobre"><span aria-hidden="true">🔊</span> Ouvir esta seção</button>
+      </div>
+      <div class="texto">
+        <p>Sou bacharel e licenciado em História pela Universidade Federal Fluminense (UFF), mestre e doutorando em Ciência Política pelo Instituto de Estudos Sociais e Políticos da Universidade do Estado do Rio de Janeiro (IESP/UERJ).</p>
+        <p>Sou especialista em Educação Inclusiva (IFSULDEMINAS) e em Tecnologias Educacionais e Educação a Distância (IFRJ), e curso a Especialização em Gestão Pública Municipal na UFF.</p>
+        <p>Sou pesquisador do <abbr title="Laboratório de Monitoramento e Avaliação de Políticas Públicas e Eleições">MAPE</abbr> — Laboratório de Monitoramento e Avaliação de Políticas Públicas e Eleições, vinculado ao IESP/UERJ.</p>
+      </div>
+      <h3 class="subtitulo">Idiomas</h3>
+      <dl class="idiomas">
+        <div><dt>Português</dt><dd>Língua materna</dd></div>
+        <div><dt>Inglês</dt><dd>Compreende, fala, lê e escreve bem</dd></div>
+        <div><dt>Espanhol</dt><dd>Compreende, fala, lê e escreve bem</dd></div>
+        <div><dt>Francês</dt><dd>Nível intermediário</dd></div>
+        <div><dt>Alemão</dt><dd>Nível básico</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= Pesquisa ================= -->
+  <section id="pesquisa" aria-labelledby="t-pesquisa">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-pesquisa">Pesquisa</h2>
+        <button type="button" class="btn-ouvir" data-ler="pesquisa" aria-label="Ouvir a seção Pesquisa"><span aria-hidden="true">🔊</span> Ouvir esta seção</button>
+      </div>
+      <p class="texto">Minha pesquisa investiga como o Supremo Tribunal Federal decide sobre direitos LGBTI+ e qual é a relação dessas decisões com o Congresso Nacional, com interesse em judicialização da política e litigância estratégica.</p>
+      <div class="cartoes">
+        <article class="cartao">
+          <p class="cartao-rotulo">Doutorado · desde 2025</p>
+          <h3>Doutorado em Ciência Política</h3>
+          <p>Universidade do Estado do Rio de Janeiro (IESP/UERJ). Orientador: Fernando Meireles.</p>
+        </article>
+        <article class="cartao">
+          <p class="cartao-rotulo">Dissertação de mestrado · 2024</p>
+          <h3>Os direitos LGBTI+ no Supremo Tribunal Federal (2011-2020)</h3>
+          <p>Mestrado em Ciência Política na UERJ, com bolsa da CAPES. Orientador: Fernando Meireles.</p>
+          <p class="palavras"><span class="sr-only">Palavras-chave: </span>Poder Judiciário · STF · Direitos LGBTI+ · Judicialização da política · Litigância estratégica</p>
+        </article>
+        <article class="cartao">
+          <p class="cartao-rotulo">Grupo de pesquisa</p>
+          <h3>MAPE — IESP/UERJ</h3>
+          <p>Laboratório de Monitoramento e Avaliação de Políticas Públicas e Eleições.</p>
+          <p><a href="http://dgp.cnpq.br/dgp/espelhorh/3748758252979646" target="_blank" rel="noopener">Ver no Diretório de Grupos de Pesquisa do CNPq<span class="sr-only"> (abre em nova aba)</span></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Formação ================= -->
+  <section id="formacao" aria-labelledby="t-formacao">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-formacao">Formação acadêmica</h2>
+        <button type="button" class="btn-ouvir" data-ler="formacao" aria-label="Ouvir a seção Formação acadêmica"><span aria-hidden="true">🔊</span> Ouvir esta seção</button>
+      </div>
+      <ol class="linha-tempo">
+        <li>
+          <p class="periodo">2025 — em andamento</p>
+          <h3>Doutorado em Ciência Política</h3>
+          <p>Universidade do Estado do Rio de Janeiro (UERJ). Orientador: Fernando Meireles.</p>
+        </li>
+        <li>
+          <p class="periodo">2026 — em andamento</p>
+          <h3>Especialização em Gestão Pública Municipal</h3>
+          <p>Instituto de Ciências Humanas e Sociais, Universidade Federal Fluminense (UFF) · 420 horas.</p>
+        </li>
+        <li>
+          <p class="periodo">2023 — 2025</p>
+          <h3>Especialização em Tecnologias Educacionais e Educação a Distância</h3>
+          <p>Instituto Federal do Rio de Janeiro (IFRJ) · 360 horas. Trabalho final: <cite>O que restou do ensino remoto emergencial? Um estudo sobre a educação básica pós-pandemia</cite>. Orientador: Gustavo de Oliveira Andrade.</p>
+        </li>
+        <li>
+          <p class="periodo">2023 — 2025</p>
+          <h3>Especialização em Educação Inclusiva</h3>
+          <p>Instituto Federal do Sul de Minas Gerais (IFSULDEMINAS) · 495 horas. Trabalho final: <cite>Políticas públicas em Educação Inclusiva: uma revisão sistemática de literatura</cite>. Orientadora: Ana Lúcia dos Santos.</p>
+        </li>
+        <li>
+          <p class="periodo">2023 — 2024</p>
+          <h3>Mestrado em Ciência Política</h3>
+          <p>Universidade do Estado do Rio de Janeiro (UERJ), com bolsa da CAPES. Dissertação: <cite>Os direitos LGBTI+ no Supremo Tribunal Federal (2011-2020)</cite>. Orientador: Fernando Meireles.</p>
+        </li>
+        <li>
+          <p class="periodo">2011 — 2016</p>
+          <h3>Graduação em História (bacharelado e licenciatura)</h3>
+          <p>Universidade Federal Fluminense (UFF). Monografia: <cite>A inversão sexual da ordem heteronormativa: discurso médico sobre homens homossexuais e mulheres lésbicas no Rio de Janeiro (1870-1935)</cite>. Orientadora: Gizlene Neder.</p>
+        </li>
+      </ol>
+
+      <details class="sanfona">
+        <summary>Formação complementar <span class="contagem">(25 cursos)</span></summary>
+        <ul class="lista-simples">
+          <li><span class="ano">2026</span> Uso ético, responsável e criativo da IA na pesquisa acadêmica — IESP (6h)</li>
+          <li><span class="ano">2026</span> Avaliação de Impacto em Políticas Públicas — IESP (12h)</li>
+          <li><span class="ano">2025</span> Estratégias de monitoramento das disputas políticas nas redes sociais — IESP (6h)</li>
+          <li><span class="ano">2025</span> NVIVO: Fundamentos de Análise Qualitativa Auxiliada por Computador — IESP (6h)</li>
+          <li><span class="ano">2025</span> <span lang="en">Advanced Text-As-Data: Word Embeddings, Deep Learning, and LLM</span> — IESP (6h)</li>
+          <li><span class="ano">2024</span> Elaboração de instrumentos de gestão de documentos arquivísticos — ENAP (20h)</li>
+          <li><span class="ano">2024</span> Arquivos Permanentes: recolhimento, processamento técnico e preservação — ENAP (27h)</li>
+          <li><span class="ano">2024</span> Análise de dados qualitativos utilizando Atlas.ti — CEBRAP (15h)</li>
+          <li><span class="ano">2024</span> Construção de conceitos e de indicadores — IESP (6h)</li>
+          <li><span class="ano">2024</span> Políticas Públicas e Instituições — IESP (6h)</li>
+          <li><span class="ano">2024</span> Entrevistas em profundidade — CEBRAP (15h)</li>
+          <li><span class="ano">2023</span> Iniciação à Gestão Municipal em Políticas Públicas em Direitos Humanos — UFRJ (34h)</li>
+          <li><span class="ano">2023</span> Análise de redes utilizando SocNetV — CEBRAP (15h)</li>
+          <li><span class="ano">2023</span> Introdução à Ciência de Dados — IESP (12h)</li>
+          <li><span class="ano">2023</span> Reações Legislativas: a influência do STF sobre a agenda do Congresso — IDP (4h)</li>
+          <li><span class="ano">2023</span> Análise quantitativa de texto com R — CEBRAP (15h)</li>
+          <li><span class="ano">2016</span> Curso de inverno “Corpo e cidadania na história da saúde no Brasil” — FIOCRUZ (20h)</li>
+          <li><span class="ano">2012</span> História e Antropologia — UFF (14h)</li>
+          <li><span class="ano">2012</span> Práticas de Feitiçaria e Cura — Minas do Século XVIII — UERJ (4h)</li>
+          <li><span class="ano">2011</span> Guerra Germânica: dos Godos aos Vikings — UFF (6h)</li>
+          <li><span class="ano">2011</span> Erotica: Amor, Prazer e Sexo na Roma Antiga — UFF (6h)</li>
+          <li><span class="ano">2010</span> Auditoria Interna em Sistemas de Gestão Integrada — CRQ-III (24h)</li>
+          <li><span class="ano">2009</span> Captura, Conversão e Usos do CO₂ — IFRJ (6h)</li>
+          <li><span class="ano">2009</span> Controle de Qualidade de Petróleo e Derivados — IFRJ (12h)</li>
+          <li><span class="ano">2007</span> Fundamentos de Refino de Óleos Básicos para Lubrificante — IFRJ (12h)</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= Produção ================= -->
+  <section id="producao" aria-labelledby="t-producao">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-producao">Produção acadêmica</h2>
+        <button type="button" class="btn-ouvir" data-ler="producao" aria-label="Ouvir a seção Produção acadêmica"><span aria-hidden="true">🔊</span> Ouvir esta seção</button>
+      </div>
+
+      <div class="filtros" role="group" aria-labelledby="rot-filtro">
+        <span id="rot-filtro" class="filtros-rotulo">Mostrar:</span>
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Tudo</button>
+        <button type="button" class="filtro" data-filtro="anais" aria-pressed="false">Trabalhos completos</button>
+        <button type="button" class="filtro" data-filtro="resumos" aria-pressed="false">Resumos</button>
+        <button type="button" class="filtro" data-filtro="apresentacoes" aria-pressed="false">Apresentações</button>
+      </div>
+      <p class="sr-only" id="aviso-filtro" role="status" aria-live="polite"></p>
+
+      <div class="grupo-producao" data-grupo="anais">
+        <h3>Trabalhos completos publicados em anais de congressos</h3>
+        <ol class="referencias" reversed>
+          <li>COSTA, W. N. P. C.; COSTA, K. F. B.; BRITO, N. B.; <strong>TAVARES, R. S.</strong> Representatividade informacional em bibliotecas universitárias: a construção da Coleção Povos Originários na FEBF/UERJ e sua relação com a Agenda 2030. In: <em>31º Congresso Brasileiro de Biblioteconomia e Documentação</em>, Curitiba, 2026. <span class="selo">Prêmio de melhor trabalho do Eixo 5</span></li>
+          <li><strong>TAVARES, R. S.</strong> Guardião constitucional ou legislador? Uma análise dos julgamentos dos direitos LGBTI+ no STF. In: <em>48º Encontro Anual da Anpocs</em>, Campinas, 2024. v. 48, p. 1-14.</li>
+          <li><strong>TAVARES, R. S.</strong> Discursos médicos sobre a homossexualidade masculina no Rio de Janeiro e Bahia (1890-1910): os olhares de José Ricardo Pires de Almeida e Domingos Firmino Pinheiro. In: <em>5º Seminário Fluminense de Pós-Graduandos em História</em>, Rio de Janeiro: Anpuh-Rio, 2018.</li>
+          <li>ANDRADE, N.; TEIXEIRA, J.; <strong>TAVARES, R. S.</strong> Entre regulação e emancipação: a liberdade pelo olhar dos jovens no cotidiano. In: <em>VI Seminário Vozes da Educação 20 anos: Memórias, Políticas e Formação Docente</em>, São Gonçalo, 2016.</li>
+        </ol>
+      </div>
+
+      <div class="grupo-producao" data-grupo="resumos">
+        <h3>Resumos publicados em anais de congressos</h3>
+        <ol class="referencias" reversed>
+          <li><strong>TAVARES, R. S.</strong> O “problema africano” da Sociedade de Geografia de Lisboa: dominação e “civilização da raça africana”. In: <em>VIII Semana de História Política / V Seminário Nacional de História</em>, Rio de Janeiro: UERJ, PPGH, 2013.</li>
+          <li><strong>TAVARES, R. S.</strong> Viajantes portugueses na África do último quartel do século XIX: possibilidades e análises do projeto colonial português. In: <em>XXIII Seminário de Iniciação Científica e Prêmio UFF Vasconcellos Torres de Ciência e Tecnologia</em>, Niterói, 2013.</li>
+        </ol>
+      </div>
+
+      <div class="grupo-producao" data-grupo="apresentacoes">
+        <h3>Apresentações de trabalho</h3>
+        <ol class="referencias" reversed>
+          <li><strong>TAVARES, R. S.</strong> Uma década de conquistas? Os direitos LGBTI+ no Supremo Tribunal Federal (2011-2020). <em>49º Encontro Anual da Anpocs</em>, 2025. (Congresso)</li>
+          <li><strong>TAVARES, R. S.</strong> O STF é guardião constitucional ou legislador? Uma análise dos julgamentos dos direitos LGBTI+ entre 2011 e 2023. <em>48º Encontro Anual da Anpocs</em>, 2024. (Congresso)</li>
+          <li><strong>TAVARES, R. S.</strong> A criminalização da LGBTIfobia no Brasil: um estudo preliminar do julgamento no STF e a reação no Congresso Nacional. <em>VIII Seminário Discente do IESP-UERJ</em>, 2023. (Seminário)</li>
+          <li><strong>TAVARES, R. S.</strong> Discursos médicos sobre a homossexualidade masculina no Rio de Janeiro e Bahia (1890-1910): os olhares de José Ricardo Pires de Almeida e Domingos Firmino Pinheiro, 2017. (Seminário)</li>
+          <li>TEIXEIRA, J.; <strong>TAVARES, R. S.</strong>; ANDRADE, N. Entre regulação e emancipação: a liberdade pelo olhar dos jovens no cotidiano escolar. <em>VI Seminário Vozes da Educação</em>, 2016. (Seminário)</li>
+          <li><strong>TAVARES, R. S.</strong> A Sociedade de Geografia de Lisboa e o “problema africano” no último quartel do século XIX, 2013. (Seminário)</li>
+          <li><strong>TAVARES, R. S.</strong> O “problema africano” da Sociedade de Geografia de Lisboa: dominação e “civilização da raça africana”, 2013. (Seminário)</li>
+          <li><strong>TAVARES, R. S.</strong> Viajantes portugueses na África no último quartel do século XIX: possibilidades e análise do projeto colonial português, 2013. (Seminário)</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Eventos ================= -->
+  <section id="eventos" aria-labelledby="t-eventos">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-eventos">Eventos</h2>
+        <button type="button" class="btn-ouvir" data-ler="eventos" aria-label="Ouvir a seção Eventos"><span aria-hidden="true">🔊</span> Ouvir esta seção</button>
+      </div>
+      <div class="duas-colunas">
+        <div>
+          <h3 class="subtitulo">Organização de eventos</h3>
+          <ul class="lista-simples">
+            <li><span class="ano">2025</span> GT 10 — Instituições e representação política sob a perspectiva de gênero e sexualidade, no 10º Seminário Discente do IESP-UERJ (com O. Caldas)</li>
+            <li><span class="ano">2023</span> VIII Seminário Discente do IESP-UERJ</li>
+            <li><span class="ano">2016</span> A Base Nacional Comum Curricular em debate — Faculdade de Educação da UFF</li>
+            <li><span class="ano">2014</span> IV Semana de Filmes Africanos da UFF (com N. A. Moreno)</li>
+            <li><span class="ano">2013</span> II Seminário de História Política da UFF</li>
+            <li><span class="ano">2013</span> III Semana de Filmes Africanos da UFF: Religiosidades (com N. A. Moreno)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subtitulo">Participação com apresentação de trabalho</h3>
+          <ul class="lista-simples">
+            <li><span class="ano">2025</span> 49º Encontro Anual da Anpocs</li>
+            <li><span class="ano">2024</span> 48º Encontro Anual da Anpocs</li>
+            <li><span class="ano">2023</span> VIII Seminário Discente do IESP-UERJ</li>
+            <li><span class="ano">2016</span> VI Seminário Vozes da Educação 20 Anos</li>
+            <li><span class="ano">2016</span> XIX Semana de Monitoria da UFF — “Memórias na escola: uma contribuição da PPE na formação de professores de História”</li>
+            <li><span class="ano">2011</span> XXXIII Jornada Giulio Massarani de Iniciação Científica (UFRJ) — “Estudo do envelhecimento higrotérmico de tubos de materiais compósitos”</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Trajetória ================= -->
+  <section id="trajetoria" aria-labelledby="t-trajetoria">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-trajetoria">Trajetória profissional</h2>
+        <button type="button" class="btn-ouvir" data-ler="trajetoria" aria-label="Ouvir a seção Trajetória profissional"><span aria-hidden="true">🔊</span> Ouvir esta seção</button>
+      </div>
+      <div class="cartoes">
+        <article class="cartao">
+          <p class="cartao-rotulo">Docência</p>
+          <h3>Professor de História</h3>
+          <ul class="lista-compacta">
+            <li>CEI International School — 2019</li>
+            <li>PreparaNEM, professor voluntário — 2018</li>
+            <li>Monitor de Pesquisa e Prática de Ensino, UFF — 2016</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <p class="cartao-rotulo">Arquivos e memória</p>
+          <h3>Arquivologia e preservação</h3>
+          <ul class="lista-compacta">
+            <li>Fundação de Artes de Niterói, estágio — 2015-2016</li>
+            <li>Arquivo Público do Estado do Rio de Janeiro (APERJ), Divisão de Preservação de Documentos — 2014-2015</li>
+            <li>Coordenação de Arquivos da UFF, Projeto Centro de Memória da UFF — 2012-2013</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <p class="cartao-rotulo">Iniciação científica</p>
+          <h3>Pesquisa em História e em Química</h3>
+          <ul class="lista-compacta">
+            <li>PIBIC/UFF: viajantes portugueses na África no século XIX — 2013-2014</li>
+            <li>Técnico de Química, Laboratório de Análises Térmicas e Reologia (UFRJ) — 2010-2011</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Contato ================= -->
+  <section id="contato" aria-labelledby="t-contato">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-contato">Contato e perfis acadêmicos</h2>
+      </div>
+      <ul class="perfis">
+        <li><a href="https://lattes.cnpq.br/3748758252979646" target="_blank" rel="noopener"><span class="perfil-nome">Currículo Lattes</span><span class="perfil-detalhe">ID 3748758252979646</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a href="http://dgp.cnpq.br/dgp/espelhorh/3748758252979646" target="_blank" rel="noopener"><span class="perfil-nome">Grupo de pesquisa</span><span class="perfil-detalhe">Diretório de Grupos do CNPq</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+        <!-- Para acrescentar e-mail, ORCID ou LinkedIn, copie um dos itens acima e troque o endereço. -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Acessibilidade ================= -->
+  <section id="acessibilidade" aria-labelledby="t-acess">
+    <div class="wrap">
+      <div class="secao-cabeca">
+        <h2 id="t-acess">Acessibilidade deste site</h2>
+      </div>
+      <div class="duas-colunas texto-acess">
+        <div>
+          <h3 class="subtitulo">Pessoas cegas e com baixa visão</h3>
+          <ul>
+            <li>Estrutura com títulos, listas e regiões identificadas, para navegação com leitores de tela (NVDA, Narrador, VoiceOver, TalkBack).</li>
+            <li><strong>Leitura em voz alta</strong> da página inteira ou de cada seção, com controle de velocidade.</li>
+            <li><strong>Alto contraste</strong>, <strong>aumento do texto</strong> até o dobro, <strong>destaque de links</strong> e <strong>mais espaço entre linhas</strong>.</li>
+            <li>Navegação completa pelo teclado, com foco sempre visível.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subtitulo">Pessoas surdas e com deficiência auditiva</h3>
+          <ul>
+            <li>Tradução para <strong>Libras</strong> com o VLibras, ferramenta do Governo Federal.</li>
+            <li>Nenhuma informação depende apenas de som; avisos aparecem na tela.</li>
+            <li>Linguagem direta e organizada em blocos curtos.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="subtitulo">Atalhos de teclado</h3>
+      <table class="tabela">
+        <caption class="sr-only">Como usar os atalhos de teclado em cada navegador</caption>
+        <thead><tr><th scope="col">Navegador</th><th scope="col">Ir ao conteúdo</th><th scope="col">Ir ao menu</th><th scope="col">Ir ao rodapé</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chrome e Edge (Windows)</th><td><kbd>Alt</kbd> + <kbd>1</kbd></td><td><kbd>Alt</kbd> + <kbd>2</kbd></td><td><kbd>Alt</kbd> + <kbd>4</kbd></td></tr>
+          <tr><th scope="row">Firefox</th><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>1</kbd></td><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>2</kbd></td><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd></td></tr>
+          <tr><th scope="row">macOS</th><td><kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>1</kbd></td><td><kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>2</kbd></td><td><kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>4</kbd></td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Este site busca seguir as diretrizes WCAG 2.1 (nível AA) e o eMAG. Encontrou alguma barreira? Avise pelo contato indicado no Currículo Lattes.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="rodape" tabindex="-1">
+  <div class="wrap rodape-linha">
+    <p>Rodolfo Souza Tavares · Informações do <a href="https://lattes.cnpq.br/3748758252979646" target="_blank" rel="noopener">Currículo Lattes<span class="sr-only"> (abre em nova aba)</span></a>, atualizado em setembro de 2026.</p>
+    <p><a href="#acessibilidade">Acessibilidade</a> · <a href="#conteudo">Voltar ao topo</a></p>
+  </div>
+</footer>
+
+<script src="js/acessibilidade.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  window.addEventListener('load', function () {
+    if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+  });
+</script>
+</body>
+</html>
