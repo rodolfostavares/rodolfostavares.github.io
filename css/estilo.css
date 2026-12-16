@@ -169,6 +169,9 @@ section + section{border-top:1px solid var(--linha);}
 .perfis a:hover{border-color:var(--tinta);}
 .perfil-nome{font-weight:700; font-size:1.1rem; color:var(--acento);}
 .perfil-detalhe{font-size:.9375rem; color:var(--tinta-suave);}
+.perfil-icone{display:block; color:var(--acento); line-height:0; margin-bottom:6px;}
+.perfil-icone svg{display:block;}
+.cartao-link{margin-top:12px; font-weight:700;}
 .texto-acess ul{padding-left:1.2em; margin:0;}
 .texto-acess li{margin-bottom:8px;}
 .tabela{border-collapse:collapse; width:100%; font-size:.9375rem; background:var(--cartao);}
