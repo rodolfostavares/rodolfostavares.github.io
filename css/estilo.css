@@ -100,7 +100,7 @@ section + section{border-top:1px solid var(--linha);}
 
 /* ---------- Apresentação ---------- */
 .hero{padding:72px 0 64px; background:linear-gradient(180deg, #e8f1f6 0%, var(--papel) 100%);}
-.hero-grade{display:grid; grid-template-columns:1.6fr 1fr; gap:48px; align-items:center;}
+.hero-grade{display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center;}
 .sobretitulo{font-size:.9375rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--acento); margin-bottom:12px;}
 .hero h1{font-size:clamp(2.4rem, 5.5vw, 3.8rem); margin-bottom:18px;}
 .hero-texto{font-size:1.2rem; color:var(--tinta-suave); max-width:56ch;}
@@ -108,7 +108,7 @@ section + section{border-top:1px solid var(--linha);}
 .etiquetas li{background:var(--cartao); border:1px solid var(--linha); border-radius:999px; padding:4px 14px; font-size:.9375rem;}
 .hero-acoes{display:flex; flex-wrap:wrap; gap:12px;}
 .hero-foto{margin:0;}
-.hero-foto img{display:block; width:100%; max-width:400px; height:auto; margin-left:auto; border-radius:var(--raio); border:1px solid var(--linha); box-shadow:0 12px 32px rgba(11,61,92,.18);}
+.hero-foto img{display:block; width:260px; max-width:100%; height:auto; margin-left:auto; border-radius:var(--raio); border:1px solid var(--linha); box-shadow:0 12px 32px rgba(11,61,92,.18);}
 html.alto-contraste .hero-foto img{border:2px solid #fff; box-shadow:none;}
 .btn{display:inline-flex; align-items:center; min-height:48px; padding:10px 22px; border-radius:8px; background:var(--acento); color:#fff; text-decoration:none; font-weight:600; border:2px solid var(--acento);}
 .btn:hover{background:#085041; border-color:#085041;}
@@ -195,7 +195,7 @@ footer :focus-visible{outline-color:#ffd84d;}
   .painel-grade{grid-template-columns:1fr 1fr;}
   .hero-grade{grid-template-columns:1fr; gap:32px;}
   .hero-foto{order:-1;}
-  .hero-foto img{max-width:280px; margin-left:0;}
+  .hero-foto img{width:200px; margin-left:0;}
   .cartoes{grid-template-columns:1fr 1fr;}
   .idiomas{grid-template-columns:repeat(3,1fr);}
 }
