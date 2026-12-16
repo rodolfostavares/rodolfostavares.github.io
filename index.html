@@ -24,6 +24,8 @@
     if(s.getItem('rt-contraste')==='1')d.classList.add('alto-contraste');
     if(s.getItem('rt-espacamento')==='1')d.classList.add('espacamento');
     if(s.getItem('rt-links')==='1')d.classList.add('destacar-links');
+    var e=s.getItem('rt-escuro');
+    if(e==='1'||(e===null&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('modo-escuro');
     var f=parseFloat(s.getItem('rt-fonte'));
     if(f>100&&f<=200)d.style.fontSize=f+'%';
   }catch(e){}})();
@@ -70,6 +72,7 @@
         <li><a href="es/" hreflang="es" lang="es"><span class="idioma-curto" aria-hidden="true">ES</span><span class="idioma-longo">Español</span></a></li>
       </ul>
     </nav>
+    <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="rotulo-tema">Modo escuro</span></button>
     <button type="button" class="btn-painel" id="btn-painel" aria-expanded="false" aria-controls="painel-acess">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
       Recursos de acessibilidade
@@ -453,7 +456,17 @@
         <h2 id="t-contato">Contato e perfis acadêmicos</h2>
       </div>
       <ul class="perfis">
-        <li><a class="perfil-email" href="mailto:rodolfo.stavares@gmail.com?subject=Contato%20pelo%20site"><span class="perfil-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></span><span class="perfil-nome">Enviar e-mail</span><span class="perfil-detalhe">Abre o seu programa de e-mail</span></a></li>
+        <li class="perfil-email">
+          <span class="perfil-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></span>
+          <p class="perfil-nome" id="t-email">Enviar e-mail</p>
+          <p class="perfil-detalhe">Escolha como escrever:</p>
+          <ul class="email-opcoes" aria-label="Opções para enviar e-mail">
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rodolfo.stavares@gmail.com&amp;su=Contato%20pelo%20site" target="_blank" rel="noopener">Gmail<span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://outlook.live.com/mail/0/deeplink/compose?to=rodolfo.stavares@gmail.com&amp;subject=Contato%20pelo%20site" target="_blank" rel="noopener">Outlook<span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="mailto:rodolfo.stavares@gmail.com?subject=Contato%20pelo%20site">Programa de e-mail</a></li>
+            <li><button type="button" class="copiar-email" data-email="rodolfo.stavares@gmail.com">Copiar endereço</button></li>
+          </ul>
+        </li>
         <li><a href="https://lattes.cnpq.br/3748758252979646" target="_blank" rel="noopener"><span class="perfil-nome">Currículo Lattes</span><span class="perfil-detalhe">ID 3748758252979646</span><span class="sr-only"> (abre em nova aba)</span></a></li>
         <li><a href="http://dgp.cnpq.br/dgp/espelhorh/3748758252979646" target="_blank" rel="noopener"><span class="perfil-nome">Grupo de pesquisa</span><span class="perfil-detalhe">Diretório de Grupos do CNPq</span><span class="sr-only"> (abre em nova aba)</span></a></li>
         <!-- Para acrescentar e-mail, ORCID ou LinkedIn, copie um dos itens acima e troque o endereço. -->

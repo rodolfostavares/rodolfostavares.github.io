@@ -47,6 +47,9 @@ abbr[title]{text-decoration:underline dotted; cursor:help;}
   font:inherit; font-weight:600; min-height:40px; padding:4px 16px; cursor:pointer;
 }
 .btn-painel[aria-expanded="true"]{background:#ffd84d; border-color:#ffd84d;}
+.btn-tema{display:inline-flex; align-items:center; gap:8px; background:transparent; color:#fff; border:1.5px solid #fff; border-radius:999px; font:inherit; font-weight:600; min-height:40px; min-width:44px; justify-content:center; padding:4px 14px; cursor:pointer;}
+.btn-tema:hover{background:rgba(255,255,255,.14);}
+.btn-tema[aria-pressed="true"]{background:#ffd84d; color:#0b2e44; border-color:#ffd84d;}
 .painel-acess{background:#061f30; border-top:1px solid rgba(255,255,255,.2); padding:20px 0 16px;}
 .painel-titulo{color:#fff; font-size:1.25rem; margin-bottom:14px;}
 .painel-grade{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
@@ -168,8 +171,11 @@ html.alto-contraste .hero-foto img{border:2px solid #fff; box-shadow:none;}
 .duas-colunas{display:grid; grid-template-columns:1fr 1fr; gap:36px;}
 .duas-colunas .subtitulo{margin-top:0;}
 .perfis{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px;}
-.perfis a{display:flex; flex-direction:column; gap:2px; background:var(--cartao); border:1px solid var(--linha); border-radius:var(--raio); padding:18px 20px; text-decoration:none; color:var(--tinta);}
-.perfis a:hover{border-color:var(--tinta);}
+.perfis > li > a, .perfil-email{display:flex; flex-direction:column; gap:2px; background:var(--cartao); border:1px solid var(--linha); border-radius:var(--raio); padding:18px 20px; text-decoration:none; color:var(--tinta);}
+.perfis > li > a:hover{border-color:var(--tinta);}
+.email-opcoes{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+.email-opcoes a, .copiar-email{display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border-radius:999px; border:1.5px solid var(--acento); background:transparent; color:var(--acento); font:inherit; font-size:.9375rem; font-weight:600; text-decoration:none; cursor:pointer;}
+.email-opcoes a:hover, .copiar-email:hover{background:var(--acento-claro);}
 .perfil-nome{font-weight:700; font-size:1.1rem; color:var(--acento);}
 .perfil-detalhe{font-size:.9375rem; color:var(--tinta-suave);}
 .perfil-icone{display:block; color:var(--acento); line-height:0; margin-bottom:6px;}
@@ -210,6 +216,8 @@ footer :focus-visible{outline-color:#ffd84d;}
   .idiomas{grid-template-columns:1fr 1fr;}
   .barra-acess .rotulo-longo{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
   .barra-acess .cap{text-transform:capitalize;}
+  .rotulo-tema{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
+  .btn-tema{padding:4px 10px;}
   section{padding:48px 0;}
   .tabela{display:block; overflow-x:auto;}
 }
@@ -223,6 +231,27 @@ footer :focus-visible{outline-color:#ffd84d;}
   .btn, .btn-ouvir, .filtro, .menu-btn, .btn-painel{border:2px solid ButtonText;}
   .menu-btn span, .menu-btn span::before, .menu-btn span::after{background:ButtonText;}
   .linha-tempo li::before{background:Canvas; border-color:CanvasText;}
+}
+
+/* ---------- Modo escuro (botão da barra; segue o sistema se a pessoa não escolheu) ---------- */
+@media screen{
+  html.modo-escuro{
+    color-scheme:dark;
+    --tinta:#e8eef2; --tinta-suave:#b9c7d1; --acento:#4fd1aa; --acento-claro:#163d35;
+    --petroleo:#0a2a3f; --petroleo-escuro:#061a28;
+    --papel:#0f1b24; --cartao:#172733; --linha:#2f4555; --foco:#8ab4ff;
+  }
+  html.modo-escuro .hero{background:linear-gradient(180deg, #13293a 0%, var(--papel) 100%);}
+  html.modo-escuro .btn{color:#062a20;}
+  html.modo-escuro .btn:hover{background:#8be3c8; border-color:#8be3c8;}
+  html.modo-escuro .btn-contorno{color:var(--tinta); border-color:var(--tinta);}
+  html.modo-escuro .btn-contorno:hover{background:var(--acento-claro); color:var(--tinta);}
+  html.modo-escuro .btn-ouvir.lendo, html.modo-escuro .filtro[aria-pressed="true"]{color:#0f1b24;}
+  html.modo-escuro .lendo-agora{background:#3d3610; box-shadow:0 0 0 6px #3d3610;}
+  html.modo-escuro .selo{color:var(--acento);}
+  html.modo-escuro .tabela thead th{background:#1f3443;}
+  html.modo-escuro .hero-foto img{box-shadow:0 12px 32px rgba(0,0,0,.45);}
+  html.modo-escuro .cartao-destaque{box-shadow:none;}
 }
 
 /* ---------- Alto contraste (botão do painel) ---------- */

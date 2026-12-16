@@ -11,7 +11,8 @@
     pt: {
       abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu',
       ativado: ' ativado', desativado: ' desativado',
-      contraste: 'Alto contraste', links: 'Destaque de links', espaco: 'Espaçamento ampliado',
+      contraste: 'Alto contraste', links: 'Destaque de links', espaco: 'Espaçamento ampliado', escuro: 'Modo escuro',
+      copiado: 'Endereço de e-mail copiado', copiadoCurto: 'Copiado!', copiaFalhou: 'Não foi possível copiar. Use uma das outras opções.',
       tamanho: 'Tamanho do texto: ', decimal: ',',
       restaurado: 'Configurações restauradas',
       librasAberto: 'Tradutor de Libras aberto. Selecione um texto para traduzir.',
@@ -27,7 +28,8 @@
     en: {
       abrirMenu: 'Open menu', fecharMenu: 'Close menu',
       ativado: ' on', desativado: ' off',
-      contraste: 'High contrast', links: 'Link highlighting', espaco: 'Extra spacing',
+      contraste: 'High contrast', links: 'Link highlighting', espaco: 'Extra spacing', escuro: 'Dark mode',
+      copiado: 'Email address copied', copiadoCurto: 'Copied!', copiaFalhou: 'Could not copy. Please use one of the other options.',
       tamanho: 'Text size: ', decimal: '.',
       restaurado: 'Settings restored',
       librasAberto: '', librasCarregando: '',
@@ -42,7 +44,8 @@
     es: {
       abrirMenu: 'Abrir menú', fecharMenu: 'Cerrar menú',
       ativado: ' activado', desativado: ' desactivado',
-      contraste: 'Alto contraste', links: 'Resaltado de enlaces', espaco: 'Espaciado ampliado',
+      contraste: 'Alto contraste', links: 'Resaltado de enlaces', espaco: 'Espaciado ampliado', escuro: 'Modo oscuro',
+      copiado: 'Dirección de correo copiada', copiadoCurto: '¡Copiado!', copiaFalhou: 'No se pudo copiar. Use una de las otras opciones.',
       tamanho: 'Tamaño del texto: ', decimal: ',',
       restaurado: 'Configuración restablecida',
       librasAberto: '', librasCarregando: '',
@@ -113,6 +116,7 @@
   alternancia('btn-contraste', 'alto-contraste', 'rt-contraste', T.contraste);
   alternancia('btn-links', 'destacar-links', 'rt-links', T.links);
   alternancia('btn-espacamento', 'espacamento', 'rt-espacamento', T.espaco);
+  if ($('btn-tema')) alternancia('btn-tema', 'modo-escuro', 'rt-escuro', T.escuro);
 
   /* ---------- Tamanho do texto ---------- */
   var niveis = [100, 112.5, 125, 150, 175, 200];
@@ -129,9 +133,9 @@
 
   /* ---------- Restaurar ---------- */
   $('btn-restaurar').addEventListener('click', function () {
-    ['alto-contraste', 'destacar-links', 'espacamento'].forEach(function (c) { root.classList.remove(c); });
-    ['btn-contraste', 'btn-links', 'btn-espacamento'].forEach(function (id) { $(id).setAttribute('aria-pressed', 'false'); });
-    ['rt-contraste', 'rt-links', 'rt-espacamento', 'rt-fonte'].forEach(function (k) { gravar(k, '0'); });
+    ['alto-contraste', 'destacar-links', 'espacamento', 'modo-escuro'].forEach(function (c) { root.classList.remove(c); });
+    ['btn-contraste', 'btn-links', 'btn-espacamento', 'btn-tema'].forEach(function (id) { if ($(id)) $(id).setAttribute('aria-pressed', 'false'); });
+    ['rt-contraste', 'rt-links', 'rt-espacamento', 'rt-fonte', 'rt-escuro'].forEach(function (k) { gravar(k, '0'); });
     root.style.fontSize = '';
     pararLeitura();
     avisar(T.restaurado);
@@ -262,6 +266,29 @@
     });
     window.addEventListener('beforeunload', function () { sintese.cancel(); });
   }
+
+  /* ---------- Copiar o endereço de e-mail (Contato) ---------- */
+  function copiarTexto(txt, ok, falha) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(ok, function () { copiarAntigo(txt) ? ok() : falha(); });
+    } else { copiarAntigo(txt) ? ok() : falha(); }
+  }
+  function copiarAntigo(txt) {
+    var t = document.createElement('textarea');
+    t.value = txt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    var r = false; try { r = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t); return r;
+  }
+  document.querySelectorAll('.copiar-email').forEach(function (b) {
+    var original = b.textContent;
+    b.addEventListener('click', function () {
+      copiarTexto(b.getAttribute('data-email'), function () {
+        b.textContent = T.copiadoCurto; avisar(T.copiado);
+        setTimeout(function () { b.textContent = original; }, 2500);
+      }, function () { avisar(T.copiaFalhou); });
+    });
+  });
 
   /* ---------- Filtros da produção acadêmica ---------- */
   var filtros = document.querySelectorAll('.filtro');

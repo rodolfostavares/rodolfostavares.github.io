@@ -24,6 +24,8 @@
     if(s.getItem('rt-contraste')==='1')d.classList.add('alto-contraste');
     if(s.getItem('rt-espacamento')==='1')d.classList.add('espacamento');
     if(s.getItem('rt-links')==='1')d.classList.add('destacar-links');
+    var e=s.getItem('rt-escuro');
+    if(e==='1'||(e===null&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('modo-escuro');
     var f=parseFloat(s.getItem('rt-fonte'));
     if(f>100&&f<=200)d.style.fontSize=f+'%';
   }catch(e){}})();
@@ -71,6 +73,7 @@
         <li><a href="./" hreflang="es" lang="es" aria-current="true"><span class="idioma-curto" aria-hidden="true">ES</span><span class="idioma-longo">Español</span></a></li>
       </ul>
     </nav>
+    <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="rotulo-tema">Modo oscuro</span></button>
     <button type="button" class="btn-painel" id="btn-painel" aria-expanded="false" aria-controls="painel-acess">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
       Recursos de accesibilidad
@@ -444,7 +447,17 @@
         <h2 id="t-contato">Contacto y perfiles académicos</h2>
       </div>
       <ul class="perfis">
-        <li><a class="perfil-email" href="mailto:rodolfo.stavares@gmail.com?subject=Contacto%20desde%20el%20sitio"><span class="perfil-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></span><span class="perfil-nome">Enviar un correo</span><span class="perfil-detalhe">Abre su programa de correo</span></a></li>
+        <li class="perfil-email">
+          <span class="perfil-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></span>
+          <p class="perfil-nome" id="t-email">Enviar un correo</p>
+          <p class="perfil-detalhe">Elija cómo escribir:</p>
+          <ul class="email-opcoes" aria-label="Opciones para enviar un correo">
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rodolfo.stavares@gmail.com&amp;su=Contacto%20desde%20el%20sitio" target="_blank" rel="noopener">Gmail<span class="sr-only"> (abre en una nueva pestaña)</span></a></li>
+            <li><a href="https://outlook.live.com/mail/0/deeplink/compose?to=rodolfo.stavares@gmail.com&amp;subject=Contacto%20desde%20el%20sitio" target="_blank" rel="noopener">Outlook<span class="sr-only"> (abre en una nueva pestaña)</span></a></li>
+            <li><a href="mailto:rodolfo.stavares@gmail.com?subject=Contacto%20desde%20el%20sitio">Programa de correo</a></li>
+            <li><button type="button" class="copiar-email" data-email="rodolfo.stavares@gmail.com">Copiar dirección</button></li>
+          </ul>
+        </li>
         <li><a href="https://lattes.cnpq.br/3748758252979646" target="_blank" rel="noopener"><span class="perfil-nome">Currículo Lattes</span><span class="perfil-detalhe">ID 3748758252979646 (en portugués)</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
         <li><a href="http://dgp.cnpq.br/dgp/espelhorh/3748758252979646" target="_blank" rel="noopener"><span class="perfil-nome">Grupo de investigación</span><span class="perfil-detalhe">Directorio de Grupos del CNPq</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
       </ul>
