@@ -1,6 +1,6 @@
 # Rodolfo Souza Tavares — site acadêmico
 
-Site pessoal e acadêmico publicado em https://rodolfostavares.github.io, com informações do [Currículo Lattes](https://lattes.cnpq.br/3748758252979646).
+Site pessoal e acadêmico publicado em https://rodolfotavares.com (o endereço antigo, https://rodolfostavares.github.io, redireciona para ele), com informações do [Currículo Lattes](https://lattes.cnpq.br/3748758252979646).
 
 Site estático (HTML, CSS e JavaScript, sem etapa de build), em três idiomas:
 
