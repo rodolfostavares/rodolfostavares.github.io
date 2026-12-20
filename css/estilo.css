@@ -166,6 +166,7 @@ html.alto-contraste .hero-foto img{border:2px solid #fff; box-shadow:none;}
 .referencias{margin:0; padding-left:1.6em;}
 .referencias li{margin-bottom:14px; max-width:80ch; padding-left:4px;}
 .tipo{display:inline-block; margin-left:4px; border:1px solid var(--tinta-suave); color:var(--tinta-suave); border-radius:999px; padding:0 9px; font-size:.8125rem; white-space:nowrap;}
+.ler-trabalho{display:inline-block; margin-left:6px; padding:4px 0; font-weight:600; white-space:nowrap;}
 .selo{display:inline-block; margin-left:6px; background:var(--acento-claro); color:#085041; border-radius:999px; padding:1px 10px; font-size:.875rem; font-weight:700;}
 
 /* ---------- Duas colunas / perfis / tabela ---------- */
