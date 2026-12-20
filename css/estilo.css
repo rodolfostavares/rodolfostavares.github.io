@@ -171,8 +171,9 @@ html.alto-contraste .hero-foto img{border:2px solid #fff; box-shadow:none;}
 /* ---------- Duas colunas / perfis / tabela ---------- */
 .duas-colunas{display:grid; grid-template-columns:1fr 1fr; gap:36px;}
 .duas-colunas .subtitulo{margin-top:0;}
-.perfis{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px;}
+.perfis{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px,100%),1fr)); gap:14px;}
 .perfis > li > a, .perfil-email{display:flex; flex-direction:column; gap:2px; background:var(--cartao); border:1px solid var(--linha); border-radius:var(--raio); padding:18px 20px; text-decoration:none; color:var(--tinta);}
+.perfil-email{grid-row:span 2;}
 .perfis > li > a:hover{border-color:var(--tinta);}
 .email-opcoes{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
 .email-opcoes a, .copiar-email{display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border-radius:999px; border:1.5px solid var(--acento); background:transparent; color:var(--acento); font:inherit; font-size:.9375rem; font-weight:600; text-decoration:none; cursor:pointer;}
